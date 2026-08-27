@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Minha Princesa ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;min-height:100vh;overflow:hidden;background:linear-gradient(135deg,#ff758c,#ff7eb3);color:#fff}
+.screen{display:none;min-height:100vh;padding:28px 18px;align-items:center;justify-content:center;text-align:center;position:relative}
+.screen.active{display:flex}
+.card{width:min(92vw,520px);padding:30px 22px;border-radius:28px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.18)}
+h1{font-size:clamp(28px,8vw,48px);margin:0 0 24px;line-height:1.15}
+h2{font-size:clamp(24px,7vw,36px);line-height:1.2;margin:0 0 22px}
+p{font-size:clamp(18px,5vw,23px);line-height:1.55}
+button{border:0;border-radius:999px;padding:15px 25px;margin:8px;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:.2s}
+button:active{transform:scale(.95)}
+.yes,.choice{background:#fff;color:#e9436b}
+.no{background:#222;color:#fff;position:relative}
+.message{min-height:210px;display:flex;align-items:center;justify-content:center}
+.typed{font-size:clamp(19px,5vw,24px);line-height:1.55}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.floating-heart{position:fixed;bottom:-40px;font-size:24px;animation:float 4s linear forwards;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+#runaway{position:fixed;z-index:20}
+.photos{display:flex;flex-direction:column;gap:18px;max-height:75vh;overflow:auto;padding:4px}
+.photos img{width:100%;border-radius:20px;box-shadow:0 8px 25px rgba(0,0,0,.25)}
+.small{font-size:16px}
+.toast{min-height:28px;font-weight:bold;margin:8px}
+</style>
+</head>
+<body>
+
+<section id="s0" class="screen active">
+  <div class="card">
+    <h1>Fiz especialmente para minha princesa e minha futura mulher ❤️</h1>
+    <button class="yes" onclick="go(1)">💖 COMEÇAR 💖</button>
+  </div>
+</section>
+
+<section id="s1" class="screen">
+  <div class="card">
+    <h2>Você é extremamente louca por mim 🥹👼🏻?</h2>
+    <div>
+      <button class="yes" onclick="go(2); typeMessage('Estou me esforçando cada dia mais para que vc seja a mulher mais feliz desse mundo com todo meu amor e cuidado, vc me tem por completo e eu tenho com toda certeza desse mundo eu te amo muito meu amor 😍.')">SIM ❤️</button>
+      <button id="no1" class="no" onclick="runAway('no1','Eita! Essa opção não vale 😏')">NÃO 😈</button>
+    </div>
+    <div id="toast1" class="toast"></div>
+  </div>
+</section>
+
+<section id="s2" class="screen">
+  <div class="card">
+    <div class="message"><div id="typed" class="typed"></div></div>
+    <button class="yes" onclick="go(3)">Continuar, meu amor ❤️</button>
+  </div>
+</section>
+
+<section id="s3" class="screen">
+  <div class="card">
+    <h2>Se pudesse escolher um lugar para passar um dia inteiro comigo, onde você escolheria? 🥹❤️</h2>
+    <div class="choices">
+      <button class="choice" onclick="choose(4)">🌅 Na praia</button>
+      <button class="choice" onclick="choose(4)">🏡 Em casa, juntinhos</button>
+      <button class="choice" onclick="choose(4)">🌃 Em um lugar especial</button>
+      <button class="choice" onclick="choose(4)">✈️ Qualquer lugar, desde que seja com você</button>
+    </div>
+  </div>
+</section>
+
+<section id="s4" class="screen">
+  <div class="card">
+    <h2>Quem vc mais ama nesse mundo? 🥹❤️</h2>
+    <div class="choices">
+      <button class="choice" onclick="choose(5)">A: eu ❤️</button>
+      <button class="choice" onclick="choose(5)">B: eu 😍</button>
+      <button class="choice" onclick="choose(5)">C: eu 🥰</button>
+      <button id="dBtn" class="no" onclick="runAway('dBtn','Olha a resposta certa aí em cima, princesa 😂❤️')">D: você mesma 😈</button>
+    </div>
+    <div id="toast4" class="toast"></div>
+  </div>
+</section>
+
+<section id="s5" class="screen">
+  <div class="card">
+    <h2>Você promete continuar ao meu lado, mesmo quando a vida ficar difícil? 🥹❤️</h2>
+    <div class="choices">
+      <button class="choice" onclick="choose(6)">A: Prometo ❤️</button>
+      <button class="choice" onclick="choose(6)">B: Prometo sempre 🥰</button>
+      <button class="choice" onclick="choose(6)">C: Claro que sim, meu amor 😍</button>
+      <button id="d4" class="no" onclick="runAway('d4','Essa opção não existe 😂❤️')">D: Não 😈</button>
+    </div>
+  </div>
+</section>
+
+<section id="s6" class="screen">
+  <div class="card">
+    <h2>Se você tivesse que escolher apenas uma coisa para levar para o resto da sua vida, o que escolheria? 🥹❤️</h2>
+    <div class="choices">
+      <button class="choice" onclick="choose(7)">A: Todo o dinheiro do mundo 💰</button>
+      <button class="choice" onclick="choose(7)">B: Uma vida cheia de viagens ✈️</button>
+      <button class="choice" onclick="choose(7)">C: Meu amor para sempre ❤️</button>
+      <button class="choice" onclick="choose(7)">D: Dormir até tarde todos os dias 😂</button>
+    </div>
+  </div>
+</section>
+
+<section id="s7" class="screen">
+  <div class="card">
+    <h2>Se você pudesse voltar no tempo e viver novamente um momento nosso, qual escolheria? 🥹❤️</h2>
+    <div class="choices">
+      <button class="choice" onclick="choose(8)">A: Nosso primeiro encontro 🥰</button>
+      <button class="choice" onclick="choose(8)">B: Nosso primeiro beijo 💋</button>
+      <button class="choice" onclick="choose(8)">C: O dia em que começamos a namorar ❤️</button>
+      <button class="choice" onclick="choose(8)">D: Todos os momentos que vivi com você 😍</button>
+    </div>
+  </div>
+</section>
+
+<section id="s8" class="screen">
+  <div class="card">
+    <h2>O último desafio 💕</h2>
+    <p>“Antes de chegar ao final… você está pronta para descobrir o quanto eu te amo? 🥹❤️”</p>
+    <div class="choices">
+      <button class="choice" onclick="choose(9)">A: SIM, estou pronta 😍</button>
+      <button class="choice" onclick="choose(9)">B: Claro que sim ❤️</button>
+      <button class="choice" onclick="choose(9)">C: Quero descobrir 🥰</button>
+      <button id="d7" class="no" onclick="runAway('d7','Então tenta de novo, princesa 😂❤️')">D: NÃO 😈</button>
+    </div>
+  </div>
+</section>
+
+<section id="s9" class="screen">
+  <div class="card">
+    <h2>Nossa história 📸❤️</h2>
+    <p>Agora quero te mostrar alguns dos momentos mais especiais da minha vida… porque todos eles ficaram ainda mais especiais por terem você neles. ❤️</p>
+    <div class="photos">
+      <img src="foto1.jpg" alt="Nosso momento 1">
+      <img src="foto2.jpg" alt="Nosso momento 2">
+      <img src="foto3.jpg" alt="Nosso momento 3">
+      <img src="foto4.jpg" alt="Nosso momento 4">
+      <img src="foto5.jpg" alt="Nosso momento 5">
+    </div>
+    <p>“E essa é só uma pequena parte da nossa história… ainda temos uma vida inteira para escrever juntos. ❤️🥹”</p>
+    <button class="yes" onclick="go(10)">💍 NOSSA HISTÓRIA CONTINUA… 💍</button>
+  </div>
+</section>
+
+<section id="s10" class="screen">
+  <div class="card">
+    <h2>Para minha princesa ❤️</h2>
+    <div class="message"><div id="finalText" class="typed"></div></div>
+  </div>
+</section>
+
+<script>
+let runawayCount={no1:0,dBtn:0,d4:0,d7:0};
+
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  hearts(n===10?18:7);
+  if(n===10){
+    typeInto('finalText','Eu te quero para sempre nos meus braços, quero cada beijo seu, abraços e carinho e você vai receber o mesmo com muita paixão e carinho. Eu e vc somos unidos pelo nosso amor.');
+  }
+}
+function choose(n){
+  hearts(12);
+  setTimeout(()=>go(n),500);
+}
+function typeMessage(text){ setTimeout(()=>typeInto('typed',text),250); }
+function typeInto(id,text){
+  const el=document.getElementById(id); el.textContent='';
+  let i=0;
+  const timer=setInterval(()=>{el.textContent+=text[i++]||''; if(i>text.length)clearInterval(timer)},28);
+}
+function hearts(count){
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div'); h.className='floating-heart';
+      h.textContent=['❤️','💕','💖','💗','🥹'][Math.floor(Math.random()*5)];
+      h.style.left=Math.random()*100+'vw';
+      h.style.animationDuration=(3+Math.random()*2)+'s';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),5500);
+    },i*90);
+  }
+}
+function runAway(id,msg){
+  const b=document.getElementById(id);
+  runawayCount[id]++;
+  b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+  b.style.position='fixed';
+  const margin=18, maxX=Math.max(margin,innerWidth-b.offsetWidth-margin), maxY=Math.max(margin,innerHeight-b.offsetHeight-margin);
+  b.style.left=(margin+Math.random()*(maxX-margin))+'px';
+  b.style.top=(margin+Math.random()*(maxY-margin))+'px';
+  const toast=b.closest('.card').querySelector('.toast') || document.getElementById('toast1') || document.getElementById('toast4');
+  if(toast) toast.textContent=msg;
+  hearts(4);
+}
+</script>
+</body>
+</html>
